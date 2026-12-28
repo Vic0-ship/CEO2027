@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEO 2027</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#3b261d;--mute:#7a6256;--line:#e3d6ce;--acc:#6d1a2d;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lora,Georgia,serif}
+main{max-width:760px;margin:auto;padding:18px 14px 60px}
+h1{font:700 2rem "Cormorant Garamond",Georgia,serif;margin:0}
+h2{font:700 1.05rem "Cormorant Garamond",Georgia,serif;margin:20px 0 6px;color:var(--acc)}
+p{margin:4px 0}.mute{color:var(--mute);font-size:.9rem}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.5}
+button[aria-pressed=true],.go{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.big{font:700 1.5rem "Cormorant Garamond",Georgia,serif}
+.bar{height:8px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0}
+.row label,.row span.t{flex:1;display:flex;gap:10px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.row input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.x{border:0;background:none;color:var(--mute);padding:2px 6px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+form .grow{flex:1;min-width:150px}
+textarea{width:100%;min-height:80px}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:280px}
+.heat b{aspect-ratio:1;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.heat b i{position:absolute;inset:0;background:var(--acc)}
+header{text-align:center;padding:18px 0 14px;border-bottom:3px double #5a3a2b;margin-bottom:12px}
+header h1{font-size:2.8rem;letter-spacing:.06em;color:var(--acc)}
+header p{font-style:italic;color:#5a3a2b}
+h2{font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:4px}
+.card,.row{border-radius:6px;box-shadow:0 1px 3px #3b261d14}
+.card{border-top:3px solid #5a3a2b}
+.big{font-size:1.8rem}
+button,input,select,textarea{border-radius:5px}
+nav{justify-content:center}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:14px}
+.photo{border:1px solid var(--line);padding:8px;border-radius:4px;box-shadow:0 3px 10px #3b261d22}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.photo textarea{border:0;padding:8px 2px;font-style:italic;min-height:64px;resize:vertical}
+.pick{display:inline-block;background:var(--acc);color:#fff;padding:10px 16px;border-radius:5px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<header><h1>CEO 2027</h1><p>With grace, discipline and no fear.</p></header>
+<p class="mute" id="status"></p>
+<form id="login"><input id="email" class="grow" type="email" placeholder="Email" autocomplete="username" required><input id="pass" class="grow" type="password" placeholder="Password" autocomplete="current-password" required><button class="go">Sign in</button></form>
+<div id="appbox" hidden>
+<nav id="nav"></nav>
+
+<section id="home">
+<div class="grid" id="stats"></div>
+<h2>Due by 30 June 2027</h2>
+<div class="grid" id="funds"></div>
+<p class="mute">Targets are starting estimates. Tap one to change it.</p>
+<h2>Last 35 days</h2>
+<div class="heat" id="heat"></div>
+<h2>Today's focus</h2>
+<p id="focusShow" class="mute"></p>
+</section>
+
+<section id="today" hidden>
+<div id="dList"></div>
+</section>
+<section id="goals" hidden><div id="gList"></div></section>
+<form id="add" hidden>
+<input id="text" class="grow" placeholder="Add your own" maxlength="140" aria-label="New item" required>
+<select id="area" aria-label="Area"></select>
+<button class="go">Add</button>
+</form>
+
+<section id="money" hidden>
+<div class="grid" id="mStats"></div>
+<form id="mForm">
+<select id="mType" aria-label="Type"><option value="in">Income</option><option value="out">Expense</option><option value="save">Savings</option></select>
+<input id="mAmt" type="number" min="1" step="any" placeholder="Amount ₦" aria-label="Amount" required>
+<select id="mSrc" aria-label="Category"><option>Internship</option><option>Cleaning company</option><option>Creative strategy</option><option>Nothing</option><option>YouTube</option><option>China trip</option><option>Car</option><option>Personal</option><option>Other</option></select>
+<input id="mNote" class="grow" placeholder="Note" maxlength="100" aria-label="Note">
+<button class="go">Log</button>
+</form>
+<h2>This month</h2>
+<div id="mList"></div>
+</section>
+
+<section id="learn" hidden>
+<form id="sForm">
+<select id="sSkill" aria-label="Skill"></select>
+<input id="sMin" type="number" min="1" max="1000" placeholder="Minutes" aria-label="Minutes" required>
+<button class="go">Log study</button>
+</form>
+<h2>Hours so far</h2>
+<div id="sList"></div>
+<h2>Recent sessions</h2>
+<div id="sRecent"></div>
+</section>
+
+<section id="journal" hidden>
+<form id="jForm">
+<input id="jFocus" class="grow" placeholder="My one focus today" maxlength="140" aria-label="Focus">
+<textarea id="jWin" placeholder="Wins, lessons, what I felt proud of" aria-label="Journal entry" maxlength="3000"></textarea>
+<button class="go">Save today</button>
+<span class="mute" id="jMsg"></span>
+</form>
+<h2>Past entries</h2>
+<div id="jList"></div>
+</section>
+<section id="pics" hidden>
+<label class="pick">Add pictures<input id="pFile" type="file" accept="image/*" multiple hidden></label>
+<p class="mute" id="pMsg"></p>
+<div class="photos" id="pList"></div>
+</section>
+<p style="margin-top:28px"><button type="button" id="out">Sign out</button></p>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const PAGES=[["home","Dashboard"],["today","Today"],["goals","Goals"],["money","Money"],["learn","Learning"],["journal","Journal"],["pics","Pictures"]];
+const areas=["Health","Skin & looks","Wardrobe","Brain & thinking","Work & money","Skills","Confidence & attitude","Boundaries","People & presence"];
+const SKILLS=["Marketing","Strategy","Miva coursework","French","Chinese","Writing","Reading","Psychology","Finance & investment","Trade","AI usage","Chess","Driving","Horse riding","Tennis","Golf","Boxing","Dance"];
+areas.forEach(a=>$("area").add(new Option(a,a)));
+SKILLS.forEach(a=>$("sSkill").add(new Option(a,a)));
+const data={items:{},days:{},money:{},study:{},notes:{},funds:{}};
+const FUNDS=[["china","China trip","China trip",3500000],["car","Car","Car",4000000]];
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>key(new Date());
+const naira=n=>"₦"+Math.round(n).toLocaleString("en-NG");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let sb=null,ready=false,page="home",jDirty=false,jDay=today();
+
+async function put(c,id,v){
+ data[c][id]=v;render();
+ const {error}=await sb.from("entries").upsert({collection:c,id,value:v});
+ $("status").textContent=error?"Not saved. Check your connection and try again.":"Saved.";
+}
+const live=c=>Object.entries(data[c]).filter(([,v])=>!v.gone);
+const items=t=>live("items").filter(([,v])=>v.tab===t);
+const doneMap=k=>data.days[k]?.done||{};
+function xBtn(label,fn){const b=el("button","x","✕");b.type="button";b.disabled=!ready;b.setAttribute("aria-label","Remove "+label);b.onclick=fn;return b}
+function stat(label,value,pct){const c=el("div","card");c.append(el("p","mute",label),el("p","big",value));if(pct!=null){const b=el("div","bar"),i=el("i");i.style.width=Math.min(100,pct)+"%";b.append(i);c.append(b)}return c}
+function empty(box,msg){if(!box.childNodes.length)box.append(el("p","mute",msg))}
+
+function checklist(box,tab,bucket){
+ box.textContent="";
+ for(const a of areas){
+  const group=items(tab).filter(([,v])=>v.area===a);if(!group.length)continue;
+  box.append(el("h2",null,a));
+  for(const [id,v] of group){
+   const row=el("div","row"),l=el("label"),c=el("input");
+   c.type="checkbox";c.checked=!!doneMap(bucket)[id];c.disabled=!ready;
+   c.onchange=()=>put("days",bucket,{done:{...doneMap(bucket),[id]:c.checked}});
+   l.append(c,el("span",null,v.text));row.append(l,xBtn(v.text,()=>put("items",id,{...v,gone:true})));box.append(row);
+  }
+ }
+ empty(box,"Nothing here yet. Add your first one below.");
+}
+const count=(tab,bucket)=>items(tab).filter(([id])=>doneMap(bucket)[id]).length;
+const monthSum=t=>live("money").filter(([,v])=>v.type===t&&v.date.startsWith(today().slice(0,7))).reduce((s,[,v])=>s+v.amount,0);
+
+function render(){
+ const t=today(),dn=items("d").length,gn=items("g").length,dd=count("d",t),gd=count("g","goals"),inc=monthSum("in");
+ let streak=0;const d=new Date(),any=k=>items("d").some(([id])=>doneMap(k)[id]);
+ if(!any(t))d.setDate(d.getDate()-1);
+ while(any(key(d))){streak++;d.setDate(d.getDate()-1)}
+ const mins=live("study").reduce((s,[,v])=>s+v.mins,0);
+ $("stats").replaceChildren(
+  stat("Habits today",dd+" / "+dn,dn?dd/dn*100:0),
+  stat("Streak",streak+(streak===1?" day":" days")),
+  stat("Goals done",gd+" / "+gn,gn?gd/gn*100:0),
+  stat("Income this month",naira(inc),inc/10000),
+  stat("Study time",(mins/60).toFixed(1)+" h"));
+ const fb=$("funds");fb.textContent="";const left=Math.max(0,Math.ceil((new Date(2027,5,30)-new Date())/864e5));
+ for(const [id,name,src,def] of FUNDS){
+  const goal=data.funds[id]?.target||def,got=live("money").filter(([,v])=>v.type==="save"&&v.src===src).reduce((s,[,v])=>s+v.amount,0);
+  const c=stat(name+" · "+left+" days left",naira(got),got/goal*100);
+  const btn=el("button",null,"of "+naira(goal));btn.style.marginTop="8px";
+  btn.onclick=()=>{const n=Number(prompt("New target in naira",goal));if(n>0)put("funds",id,{target:n})};
+  c.append(btn);fb.append(c);
+ }
+ const heat=$("heat");heat.textContent="";
+ for(let i=34;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=key(x),n=count("d",k),b=el("b"),f=el("i");f.style.opacity=dn?n/dn:0;b.title=k+": "+n+" done";b.append(f);heat.append(b)}
+ $("focusShow").textContent=data.notes[t]?.focus||"Set it in your Journal.";
+ checklist($("dList"),"d",t);checklist($("gList"),"g","goals");
+
+ $("mStats").replaceChildren(
+  stat("Income (target ₦1,000,000)",naira(inc),inc/10000),
+  stat("Expenses",naira(monthSum("out"))),
+  stat("Saved",naira(monthSum("save"))),
+  stat("Left over",naira(inc-monthSum("out")-monthSum("save"))));
+ const ml=$("mList");ml.textContent="";
+ live("money").filter(([,v])=>v.date.startsWith(t.slice(0,7))).sort((a,b)=>b[1].date.localeCompare(a[1].date)).forEach(([id,v])=>{
+  const r=el("div","row");r.append(el("span","t",v.date.slice(8)+" · "+v.src+(v.note?" · "+v.note:"")),el("strong",null,(v.type==="in"?"+":v.type==="out"?"−":"Saved ")+naira(v.amount)),xBtn("entry",()=>put("money",id,{...v,gone:true})));ml.append(r)});
+ empty(ml,"No money logged this month.");
+
+ const sl=$("sList");sl.textContent="";const tot={};
+ live("study").forEach(([,v])=>tot[v.skill]=(tot[v.skill]||0)+v.mins);
+ Object.entries(tot).sort((a,b)=>b[1]-a[1]).forEach(([s,m])=>{const r=el("div","row");r.append(el("span","t",s),el("strong",null,(m/60).toFixed(1)+" h"));sl.append(r)});
+ empty(sl,"Log your first study session above.");
+ const sr=$("sRecent");sr.textContent="";
+ live("study").sort((a,b)=>b[1].date.localeCompare(a[1].date)).slice(0,8).forEach(([id,v])=>{const r=el("div","row");r.append(el("span","t",v.date+" · "+v.skill+" · "+v.mins+" min"),xBtn("session",()=>put("study",id,{...v,gone:true})));sr.append(r)});
+
+ if(jDay!==t){jDay=t;jDirty=false}
+ if(!jDirty){$("jFocus").value=data.notes[t]?.focus||"";$("jWin").value=data.notes[t]?.win||""}
+ const jl=$("jList");jl.textContent="";
+ Object.entries(data.notes).filter(([k])=>k!==t).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,30).forEach(([k,v])=>{const c=el("div","card");c.style.marginTop="6px";c.append(el("p","mute",k+(v.focus?" · "+v.focus:"")),el("p",null,v.win));jl.append(c)});
+ empty(jl,"Your past entries will show here.");
+ document.querySelectorAll("#appbox form button").forEach(b=>b.disabled=!ready);
+}
+function show(p){
+ page=p;PAGES.forEach(([id])=>{$(id).hidden=id!==p});
+ $("add").hidden=p!=="today"&&p!=="goals";if(p==="pics"&&ready)loadPhotos();
+ [...$("nav").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===p));
+}
+PAGES.forEach(([id,name])=>{const b=el("button",null,name);b.dataset.p=id;b.onclick=()=>show(id);$("nav").append(b)});
+const on=(id,fn)=>$(id).onsubmit=e=>{e.preventDefault();if(ready)fn()};
+on("add",()=>{const text=$("text").value.trim();if(!text)return;$("text").value="";put("items","c"+uid(),{tab:page==="goals"?"g":"d",area:$("area").value,text})});
+on("mForm",()=>{const amount=Number($("mAmt").value);if(!(amount>0))return;const v={date:today(),type:$("mType").value,src:$("mSrc").value,note:$("mNote").value.trim(),amount};$("mAmt").value=$("mNote").value="";put("money",uid(),v)});
+on("sForm",()=>{const mins=Number($("sMin").value);if(!(mins>0))return;$("sMin").value="";put("study",uid(),{date:today(),skill:$("sSkill").value,mins})});
+on("jForm",()=>{jDirty=false;put("notes",today(),{focus:$("jFocus").value.trim(),win:$("jWin").value.trim()});$("jMsg").textContent="Saved."});
+$("jForm").oninput=()=>{jDirty=true;$("jMsg").textContent=""};
+show("home");render();
+
+let photos=null;
+function drawPhotos(){
+ const box=$("pList");box.textContent="";
+ for(const [id,v] of Object.entries(photos||{}).sort((a,b)=>b[0].localeCompare(a[0]))){
+  const f=el("figure","photo");f.style.margin=0;const img=el("img");img.src=v.src;img.alt=v.note||"My picture";
+  const t=el("textarea");t.value=v.note||"";t.placeholder="Write a note…";t.maxLength=1000;t.setAttribute("aria-label","Picture note");
+  t.onchange=()=>savePhoto(id,{...v,note:v.note=t.value});
+  const x=el("button","x","Remove");x.type="button";x.onclick=async()=>{if(!confirm("Remove this picture?"))return;
+   const {error}=await sb.from("entries").delete().eq("collection","photos").eq("id",id);
+   if(error)return $("pMsg").textContent="Couldn't remove it. Try again.";delete photos[id];drawPhotos()};
+  f.append(img,t,x);box.append(f);
+ }
+ $("pMsg").textContent=box.childNodes.length?"":"Your vision, memories and inspiration live here.";
+}
+async function savePhoto(id,value){
+ const {error}=await sb.from("entries").upsert({collection:"photos",id,value});
+ $("pMsg").textContent=error?"Not saved. Check your connection and try again.":"Saved.";return !error;
+}
+async function loadPhotos(){
+ if(photos)return;$("pMsg").textContent="Loading pictures…";
+ const next={};
+ for(let from=0;;from+=50){
+  const {data:rows,error}=await sb.from("entries").select("id,value").eq("collection","photos").order("id").range(from,from+49);
+  if(error)return $("pMsg").textContent="Couldn't load pictures. Open this page again.";
+  rows.forEach(r=>next[r.id]=r.value);if(rows.length<50)break;
+ }
+ photos=next;drawPhotos();
+}
+async function shrink(file){
+ const bmp=await createImageBitmap(file),k=Math.min(1,1100/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");
+ c.width=bmp.width*k;c.height=bmp.height*k;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+ return c.toDataURL("image/jpeg",.8);
+}
+$("pFile").onchange=async e=>{
+ const files=[...e.target.files];e.target.value="";await loadPhotos();if(!photos)return;
+ for(const file of files){
+  $("pMsg").textContent="Adding…";
+  try{const id=uid(),value={src:await shrink(file),note:""};if(!await savePhoto(id,value))break;photos[id]=value;drawPhotos()}
+  catch(err){$("pMsg").textContent="That picture couldn't be read. Try a JPG or PNG."}
+ }
+};
+function signedOut(msg){photos=null;$("pList").textContent="";ready=false;for(const c in data)data[c]={};jDirty=false;$("appbox").hidden=true;$("login").hidden=false;$("status").textContent=msg||"Sign in to your tracker."}
+async function load(){
+ const next={};for(const c in data)next[c]={};
+ for(let from=0;;from+=1000){
+  const {data:rows,error}=await sb.from("entries").select("collection,id,value").neq("collection","photos").order("collection").order("id").range(from,from+999);
+  if(error){$("status").textContent="Couldn't load your data. Check your connection and reload.";return}
+  rows.forEach(r=>{if(next[r.collection])next[r.collection][r.id]=r.value});
+  if(rows.length<1000)break;
+ }
+ Object.assign(data,next);ready=true;$("login").hidden=true;$("appbox").hidden=false;$("status").textContent="Synced.";render();
+}
+$("login").onsubmit=async e=>{e.preventDefault();$("status").textContent="Signing in…";
+ const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("pass").value});
+ if(error)return $("status").textContent="Sign-in failed: "+error.message+" (using "+cleanUrl(window.CONFIG.url)+")";
+ $("pass").value="";load();
+};
+$("out").onclick=async()=>{await sb.auth.signOut();signedOut()};
+// Accepts the project URL even with extra text on it, or the dashboard address.
+function cleanUrl(raw){
+ const t=String(raw).trim(),m=t.match(/dashboard\/project\/([a-z0-9]+)/i)||t.match(/([a-z0-9]+)\.supabase\.co/i);
+ return m?"https://"+m[1].toLowerCase()+".supabase.co":t;
+}
+async function boot(){
+ const C=window.CONFIG;
+ if(!window.supabase||!C||C.url.includes("PASTE")){$("login").hidden=true;$("status").textContent="Setup needed: add your Supabase URL and key to config.js, then reload.";return}
+ sb=window.supabase.createClient(cleanUrl(C.url),C.key.trim());
+ const {data:{session}}=await sb.auth.getSession();
+ session?load():signedOut();
+}
+boot();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ready)load()});
+})();
+</script>
+</body>
+</html>
