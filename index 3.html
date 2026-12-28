@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEO 2027</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#3b261d;--mute:#7a6256;--line:#e3d6ce;--acc:#6d1a2d;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lora,Georgia,serif}
+main{max-width:760px;margin:auto;padding:18px 14px 60px}
+h1{font:700 2rem "Cormorant Garamond",Georgia,serif;margin:0}
+h2{font:700 1.05rem "Cormorant Garamond",Georgia,serif;margin:20px 0 6px;color:var(--acc)}
+p{margin:4px 0}.mute{color:var(--mute);font-size:.9rem}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.5}
+button[aria-pressed=true],.go{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.big{font:700 1.5rem "Cormorant Garamond",Georgia,serif}
+.bar{height:8px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0}
+.row label,.row span.t{flex:1;display:flex;gap:10px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.row input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.x{border:0;background:none;color:var(--mute);padding:2px 6px}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+form .grow{flex:1;min-width:150px}
+textarea{width:100%;min-height:80px}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:280px}
+.heat b{aspect-ratio:1;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
+.heat b i{position:absolute;inset:0;background:var(--acc)}
+header{text-align:center;padding:18px 0 14px;border-bottom:3px double #5a3a2b;margin-bottom:12px}
+header h1{font-size:2.8rem;letter-spacing:.06em;color:var(--acc)}
+header p{font-style:italic;color:#5a3a2b}
+h2{font-size:1.35rem;border-bottom:1px solid var(--line);padding-bottom:4px}
+.card,.row{border-radius:6px;box-shadow:0 1px 3px #3b261d14}
+.card{border-top:3px solid #5a3a2b}
+.big{font-size:1.8rem}
+button,input,select,textarea{border-radius:5px}
+nav{justify-content:center}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:14px}
+.photo{border:1px solid var(--line);padding:8px;border-radius:4px;box-shadow:0 3px 10px #3b261d22}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.photo textarea{border:0;padding:8px 2px;font-style:italic;min-height:64px;resize:vertical}
+.pick{display:inline-block;background:var(--acc);color:#fff;padding:10px 16px;border-radius:5px;cursor:pointer}
+/* layout */
+body{background:var(--bg);color:var(--ink);transition:background .3s,color .3s}
+main{max-width:1080px;padding:16px 16px 110px}
+header{border:0;border-radius:22px;background:var(--acc);color:var(--on);padding:22px;text-align:left}
+header h1{color:var(--on)}header p{color:var(--on)}
+.card,.row,.photo{background:var(--card);color:var(--ink);border:0;border-radius:18px;box-shadow:0 6px 20px #0002}
+.card{padding:16px}
+.row{transition:transform .15s,opacity .2s}.row:hover{transform:translateX(3px)}
+.row:has(input:checked) label span{text-decoration:line-through;opacity:.55}
+button,input,select,textarea{background:var(--card);color:var(--ink);border-radius:12px}
+button{transition:transform .1s}button:active{transform:scale(.94)}
+button[aria-pressed=true],.go{background:var(--acc);color:var(--on)}
+.pick{background:var(--acc);color:var(--on)}
+nav{position:fixed;left:8px;right:8px;bottom:8px;margin:0;z-index:5;display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:4px;padding:8px;background:var(--card);border-radius:18px;box-shadow:0 6px 30px #0005}
+nav button{border:0;white-space:nowrap}
+.hero{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+.hero>.card{flex:1;min-width:260px}
+.ring{width:150px;height:150px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);transition:--p .6s}
+.ring b{width:118px;height:118px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:2rem}
+@property --p{syntax:"<number>";inherits:false;initial-value:0}
+.clock{font-size:3rem;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
+.center{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.sw input{width:44px;height:36px;padding:2px}
+.bit{position:fixed;width:9px;height:14px;pointer-events:none;z-index:9;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+@media(min-width:820px){
+ nav{position:sticky;top:10px;bottom:auto;left:auto;right:auto;margin:16px 0;justify-content:center}
+ main{padding-bottom:40px}
+}
+h2{color:var(--head)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.editing [data-w],body.editing [data-item]{outline:2px dashed var(--head);outline-offset:2px;cursor:text}
+.note{margin-top:10px}.note p{white-space:pre-wrap;overflow-wrap:anywhere}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:96px;height:96px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.photo img{cursor:zoom-in}
+#viewer{position:fixed;inset:0;z-index:20;background:#000e;border:0;border-radius:0;padding:12px;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+#viewer img{max-width:100%;max-height:100%;object-fit:contain}
+#home:not([hidden]){display:flex;flex-direction:column}
+body.first-numbers #stats{order:-1}
+body.first-dates #home>h2:first-of-type,body.first-dates #funds,body.first-dates #funds+p{order:-1}
+body.cards-list .grid,body.cards-list .photos{grid-template-columns:1fr}body.cards-list .hero{flex-direction:column}
+body.size-small{font-size:14px}body.size-large{font-size:19px}
+body.nav-top nav{position:sticky;top:8px;bottom:auto;left:auto;right:auto;margin:12px 0;justify-content:flex-start}
+body.nav-bottom nav{position:fixed;top:auto;left:8px;right:8px;bottom:8px;margin:0}
+body.nav-bottom main{padding-bottom:110px}
+body.nav-side #appbox{padding-left:112px}
+body.nav-side nav{position:fixed;left:8px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;width:104px;max-height:90vh;overflow:auto;margin:0;justify-content:flex-start;font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<header><h1>CEO 2027</h1><p>With grace, discipline and no fear.</p></header>
+<p class="mute" id="status"></p>
+<form id="login"><input id="email" class="grow" type="email" placeholder="Email" autocomplete="username" required><input id="pass" class="grow" type="password" placeholder="Password" autocomplete="current-password" required><button class="go">Sign in</button></form>
+<div id="appbox" hidden>
+<nav id="nav"></nav>
+
+<section id="home">
+<div class="hero">
+<div class="card"><div class="ring" id="ring"><b id="pct">0%</b></div><p id="cheer" style="text-align:center;margin-top:10px"></p></div>
+<div class="card"><p class="mute">Focus timer</p><div class="clock" id="clock">25:00</div>
+<div class="center"><select id="tSkill" aria-label="Skill"></select><select id="tLen" aria-label="Length"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="45">45 min</option></select><button type="button" class="go" id="tGo">Start</button></div>
+<p class="mute" id="tMsg" style="text-align:center">Finished sessions go into Learning.</p></div>
+<div class="card"><p class="mute">Up next (tap to tick)</p><div id="next"></div></div>
+</div>
+<div class="grid" id="stats"></div>
+<h2>My deadlines</h2>
+<div class="grid" id="funds"></div>
+<p class="mute">Targets are starting estimates. Tap a target or date to change it.</p>
+<h2>Last 35 days</h2>
+<div class="heat" id="heat"></div>
+<h2>Today's focus</h2>
+<p id="focusShow" class="mute"></p>
+</section>
+
+<section id="today" hidden>
+<div id="dList"></div>
+</section>
+<section id="goals" hidden><div id="gList"></div></section>
+<form id="add" hidden>
+<input id="text" class="grow" placeholder="Add your own" maxlength="140" aria-label="New item" required>
+<select id="area" aria-label="Area"></select>
+<button class="go">Add</button>
+</form>
+
+<section id="money" hidden>
+<div class="grid" id="mStats"></div>
+<form id="mForm">
+<select id="mType" aria-label="Type"><option value="in">Income</option><option value="out">Expense</option><option value="save">Savings</option></select>
+<input id="mAmt" type="number" min="1" step="any" placeholder="Amount ₦" aria-label="Amount" required>
+<select id="mSrc" aria-label="Category"><option>Internship</option><option>Cleaning company</option><option>Creative strategy</option><option>Nothing</option><option>YouTube</option><option>China trip</option><option>Car</option><option>Personal</option><option>Other</option></select>
+<input id="mDate" type="date" aria-label="Date"><input id="mNote" class="grow" placeholder="Note" maxlength="100" aria-label="Note">
+<button class="go">Log</button>
+</form>
+<h2>This month</h2>
+<p class="mute">Leave the date empty for today.</p>
+<div id="mList"></div>
+</section>
+
+<section id="learn" hidden>
+<form id="sForm">
+<select id="sSkill" aria-label="Skill"></select>
+<input id="sMin" type="number" min="1" max="1000" placeholder="Minutes" aria-label="Minutes" required>
+<button class="go">Log study</button>
+</form>
+<h2>Hours so far</h2>
+<div id="sList"></div>
+<h2>Recent sessions</h2>
+<div id="sRecent"></div>
+</section>
+
+<section id="journal" hidden>
+<form id="jForm">
+<input id="jFocus" class="grow" placeholder="My one focus today" maxlength="140" aria-label="Focus">
+<textarea id="jWin" placeholder="Wins, lessons, what I felt proud of" aria-label="Journal entry" maxlength="3000"></textarea>
+<button class="go">Save today</button>
+<span class="mute" id="jMsg"></span>
+</form>
+<h2>Past entries</h2>
+<div id="jList"></div>
+</section>
+<section id="memos" hidden>
+<form id="nForm">
+<input id="nDate" type="date" required aria-label="Date"><select id="nSec" aria-label="Section"></select><button type="button" id="nNewSec">+ Section</button>
+<input id="nTitle" class="grow" placeholder="Title (optional)" maxlength="140" aria-label="Title">
+<textarea id="nText" placeholder="Write what you feel or what happened…" maxlength="20000" aria-label="Note"></textarea>
+<label class="pick">Attach pictures<input id="nFile" type="file" accept="image/*" multiple hidden></label>
+<span class="mute" id="nPicked"></span>
+<button class="go" id="nSave">Save note</button><button type="button" id="nCancel" hidden>Cancel edit</button>
+<span class="mute" id="nMsg" style="width:100%"></span>
+</form>
+<form onsubmit="return false"><select id="nFilter" aria-label="Show section"></select><input id="nFind" class="grow" placeholder="Search my notes" aria-label="Search"></form>
+<div id="nList"></div>
+</section>
+<section id="pics" hidden>
+<label class="pick">Add pictures<input id="pFile" type="file" accept="image/*" multiple hidden></label>
+<p class="mute" id="pMsg"></p>
+<div class="photos" id="pList"></div>
+</section>
+<div class="card" style="margin-top:28px"><p class="mute">My layout and colours</p>
+<div class="sw" id="themes"></div>
+<div class="sw"><label>Menu <select id="lNav"><option value="auto">Automatic</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="side">Side</option></select></label>
+<label>Cards <select id="lCards"><option value="grid">Grid</option><option value="list">One column</option></select></label>
+<label>Text <select id="lSize"><option value="normal">Normal</option><option value="small">Compact</option><option value="large">Large</option></select></label>
+<label>Dashboard starts with <select id="lFirst"><option value="progress">Progress</option><option value="numbers">Numbers</option><option value="dates">Deadlines</option></select></label></div>
+<div class="sw"><label>Background <input type="color" id="cBg"></label><label>Accent <input type="color" id="cAcc"></label></div></div>
+<p style="margin-top:14px"><button type="button" id="edit" aria-pressed="false">Edit words</button> <button type="button" id="backup">Download backup</button> <button type="button" id="out">Sign out</button></p>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const PAGES=[["home","Dashboard"],["today","Today"],["goals","Goals"],["money","Money"],["learn","Learning"],["journal","Journal"],["memos","Notes"],["pics","Pictures"]];
+const areas=["Health","Skin & looks","Wardrobe","Brain & thinking","Work & money","Skills","Confidence & attitude","Boundaries","People & presence"];
+const SKILLS=["Marketing","Strategy","Miva coursework","French","Chinese","Writing","Reading","Psychology","Finance & investment","Trade","AI usage","Chess","Driving","Horse riding","Tennis","Golf","Boxing","Dance"];
+areas.forEach(a=>$("area").add(new Option(a,a)));
+SKILLS.forEach(a=>{$("sSkill").add(new Option(a,a));$("tSkill").add(new Option(a,a))});
+const THEMES={Mocha:["#2b1c16","#6d1a2d"],Cream:["#efe4d6","#5c1a27"],Wine:["#3a0d18","#8b5a3c"],Latte:["#c9b19b","#4a1521"]};
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+const hex=h=>/^#[0-9a-f]{6}$/i.test(h);
+function words(){
+ const w=data.funds.words||{};
+ document.querySelectorAll("[data-w]").forEach(e=>{const v=w[e.dataset.w]||e.dataset.d;if(e.textContent!==v)e.textContent=v});
+}
+function paint(){
+ words();
+ const L=data.funds.layout||{},nav=L.nav||"auto",cards=L.cards||"grid",size=L.size||"normal",first=L.first||"progress";
+ ["nav-top","nav-bottom","nav-side","cards-list","size-small","size-large","first-numbers","first-dates"].forEach(c=>document.body.classList.remove(c));
+ if(nav!=="auto")document.body.classList.add("nav-"+nav);
+ document.body.classList.add("cards-"+cards,"size-"+size,"first-"+first);
+ $("lNav").value=nav;$("lCards").value=cards;$("lSize").value=size;$("lFirst").value=first;
+ const t=data.funds.theme||{},bg=hex(t.bg)?t.bg:THEMES.Cream[0],acc=hex(t.acc)?t.acc:THEMES.Cream[1],dark=lum(bg)<.5,ink=dark?"#fbf3ea":"#2e1b13";
+ const set={"--bg":bg,"--acc":acc,"--on":lum(acc)<.6?"#fff8f0":"#23140e","--ink":ink,"--mute":dark?"#cdb9aa":"#5e463a","--card":"color-mix(in srgb,"+bg+" 88%,"+(dark?"#fff":"#fffaf4")+")","--line":"color-mix(in srgb,"+ink+" 20%,transparent)","--head":dark?"color-mix(in srgb,"+acc+" 35%,#ffe9dc)":"color-mix(in srgb,"+acc+" 80%,#000)"};
+ if(!dark)set["--card"]="color-mix(in srgb,"+bg+" 35%,#fffaf4)";
+ for(const k in set)document.documentElement.style.setProperty(k,set[k]);
+ $("cBg").value=bg;$("cAcc").value=acc;
+}
+function burst(x,y){
+ for(let i=0;i<22;i++){const b=el("i","bit");b.style.cssText="left:"+x+"px;top:"+y+"px;background:"+["var(--acc)","#8b5a3c","#d9b38c","#fff"][i%4];
+  b.style.setProperty("--x",(Math.random()*220-110)+"px");b.style.setProperty("--y",(Math.random()*220-150)+"px");document.body.append(b);setTimeout(()=>b.remove(),900)}
+}
+document.addEventListener("change",e=>{if(e.target.type==="checkbox"&&e.target.checked){const r=e.target.getBoundingClientRect();burst(r.x,r.y)}},true);
+let tEnd=0,tTick=0;
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function stopTimer(){clearInterval(tTick);tEnd=0;$("tGo").textContent="Start";$("clock").textContent=fmt($("tLen").value*60);$("tSkill").disabled=$("tLen").disabled=false}
+$("tLen").onchange=stopTimer;
+$("tGo").onclick=()=>{
+ if(tEnd){stopTimer();$("tMsg").textContent="Stopped. Start again when ready.";return}if(!ready)return;
+ const mins=Number($("tLen").value),skill=$("tSkill").value;tEnd=Date.now()+mins*6e4;
+ $("tGo").textContent="Stop";$("tSkill").disabled=$("tLen").disabled=true;$("tMsg").textContent="Focus. Phone down.";
+ tTick=setInterval(()=>{const left=Math.max(0,Math.round((tEnd-Date.now())/1000));$("clock").textContent=fmt(left);
+  if(!left){stopTimer();put("study",uid(),{date:today(),skill,mins});$("tMsg").textContent="Done! "+mins+" minutes of "+skill+" logged.";burst(innerWidth/2,innerHeight/2)}},500);
+};
+const data={items:{},days:{},money:{},study:{},notes:{},funds:{},memos:{}};
+const FUNDS=[["china","China trip","China trip",3500000],["car","Car","Car",4000000]];
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>key(new Date());
+const naira=n=>"₦"+Math.round(n).toLocaleString("en-NG");
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let sb=null,ready=false,page="home",jDirty=false,jDay=today();
+
+async function put(c,id,v){
+ data[c][id]=v;render();
+ const {error}=await sb.from("entries").upsert({collection:c,id,value:v});
+ $("status").textContent=error?"Not saved. Check your connection and try again.":"Saved.";
+}
+const live=c=>Object.entries(data[c]).filter(([,v])=>!v.gone);
+const items=t=>live("items").filter(([,v])=>v.tab===t);
+const doneMap=k=>data.days[k]?.done||{};
+function xBtn(label,fn){const b=el("button","x","✕");b.type="button";b.disabled=!ready;b.setAttribute("aria-label","Remove "+label);b.onclick=fn;return b}
+function stat(label,value,pct){const c=el("div","card");c.append(el("p","mute",label),el("p","big",value));if(pct!=null){const b=el("div","bar"),i=el("i");i.style.width=Math.min(100,pct)+"%";b.append(i);c.append(b)}return c}
+function empty(box,msg){if(!box.childNodes.length)box.append(el("p","mute",msg))}
+
+function checklist(box,tab,bucket){
+ box.textContent="";
+ for(const a of areas){
+  const group=items(tab).filter(([,v])=>v.area===a);if(!group.length)continue;
+  box.append(el("h2",null,a));
+  for(const [id,v] of group){
+   const row=el("div","row"),l=el("label"),c=el("input");row.dataset.item=id;
+   c.type="checkbox";c.checked=!!doneMap(bucket)[id];c.disabled=!ready;
+   c.onchange=()=>put("days",bucket,{done:{...doneMap(bucket),[id]:c.checked}});
+   l.append(c,el("span",null,v.text));row.append(l,xBtn(v.text,()=>put("items",id,{...v,gone:true})));box.append(row);
+  }
+ }
+ empty(box,"Nothing here yet. Add your first one below.");
+}
+const count=(tab,bucket)=>items(tab).filter(([id])=>doneMap(bucket)[id]).length;
+const monthSum=t=>live("money").filter(([,v])=>v.type===t&&v.date.startsWith(today().slice(0,7))).reduce((s,[,v])=>s+v.amount,0);
+
+function render(){
+ const t=today(),dn=items("d").length,gn=items("g").length,dd=count("d",t),gd=count("g","goals"),inc=monthSum("in");
+ let streak=0;const d=new Date(),any=k=>items("d").some(([id])=>doneMap(k)[id]);
+ if(!any(t))d.setDate(d.getDate()-1);
+ while(any(key(d))){streak++;d.setDate(d.getDate()-1)}
+ const mins=live("study").reduce((s,[,v])=>s+v.mins,0);
+ $("stats").replaceChildren(
+  stat("Habits today",dd+" / "+dn,dn?dd/dn*100:0),
+  stat("Streak",streak+(streak===1?" day":" days")),
+  stat("Goals done",gd+" / "+gn,gn?gd/gn*100:0),
+  stat("Income this month",naira(inc),inc/10000),
+  stat("Study time",(mins/60).toFixed(1)+" h"));
+ paint();
+ const pct=dn?Math.round(dd/dn*100):0;$("ring").style.setProperty("--p",pct);$("pct").textContent=pct+"%";
+ $("cheer").textContent=!dd?"Start with one small win.":pct<50?"You've begun. Keep going.":pct<100?"Over halfway, CEO.":"Every habit done. Well done.";
+ const nx=$("next");nx.textContent="";
+ items("d").filter(([id])=>!doneMap(t)[id]).slice(0,4).forEach(([id,v])=>{const r=el("label","row"),c=el("input");c.type="checkbox";c.disabled=!ready;c.onchange=()=>put("days",t,{done:{...doneMap(t),[id]:c.checked}});r.append(c,el("span",null,v.text));nx.append(r)});
+ empty(nx,"All clear for today.");
+ if(page==="memos")drawNotes();
+ const fb=$("funds");fb.textContent="";
+ for(const [id,name,src,def] of FUNDS){
+  const goal=data.funds[id]?.target||def,due=data.funds[id]?.date||"2027-06-30",left=Math.max(0,Math.ceil((new Date(due+"T00:00")-new Date())/864e5)),got=live("money").filter(([,v])=>v.type==="save"&&v.src===src).reduce((s,[,v])=>s+v.amount,0);
+  const c=stat(name+" · "+left+" days left",naira(got),got/goal*100);
+  const btn=el("button",null,"of "+naira(goal));btn.style.marginTop="8px";
+  btn.onclick=()=>{const n=Number(prompt("New target in naira",goal));if(n>0)put("funds",id,{...data.funds[id],target:n})};
+  const dt=el("input");dt.type="date";dt.value=due;dt.style.marginTop="8px";dt.setAttribute("aria-label",name+" deadline");
+  dt.onchange=()=>{if(dt.value)put("funds",id,{...data.funds[id],date:dt.value})};
+  c.append(btn,dt);fb.append(c);
+ }
+ const heat=$("heat");heat.textContent="";
+ for(let i=34;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=key(x),n=count("d",k),b=el("b"),f=el("i");f.style.opacity=dn?n/dn:0;b.title=k+": "+n+" done";b.append(f);heat.append(b)}
+ $("focusShow").textContent=data.notes[t]?.focus||"Set it in your Journal.";
+ checklist($("dList"),"d",t);checklist($("gList"),"g","goals");
+
+ $("mStats").replaceChildren(
+  stat("Income (target ₦1,000,000)",naira(inc),inc/10000),
+  stat("Expenses",naira(monthSum("out"))),
+  stat("Saved",naira(monthSum("save"))),
+  stat("Left over",naira(inc-monthSum("out")-monthSum("save"))));
+ const ml=$("mList");ml.textContent="";
+ live("money").filter(([,v])=>v.date.startsWith(t.slice(0,7))).sort((a,b)=>b[1].date.localeCompare(a[1].date)).forEach(([id,v])=>{
+  const r=el("div","row");r.append(el("span","t",v.date.slice(8)+" · "+v.src+(v.note?" · "+v.note:"")),el("strong",null,(v.type==="in"?"+":v.type==="out"?"−":"Saved ")+naira(v.amount)),xBtn("entry",()=>put("money",id,{...v,gone:true})));ml.append(r)});
+ empty(ml,"No money logged this month.");
+
+ const sl=$("sList");sl.textContent="";const tot={};
+ live("study").forEach(([,v])=>tot[v.skill]=(tot[v.skill]||0)+v.mins);
+ Object.entries(tot).sort((a,b)=>b[1]-a[1]).forEach(([s,m])=>{const r=el("div","row");r.append(el("span","t",s),el("strong",null,(m/60).toFixed(1)+" h"));sl.append(r)});
+ empty(sl,"Log your first study session above.");
+ const sr=$("sRecent");sr.textContent="";
+ live("study").sort((a,b)=>b[1].date.localeCompare(a[1].date)).slice(0,8).forEach(([id,v])=>{const r=el("div","row");r.append(el("span","t",v.date+" · "+v.skill+" · "+v.mins+" min"),xBtn("session",()=>put("study",id,{...v,gone:true})));sr.append(r)});
+
+ if(jDay!==t){jDay=t;jDirty=false}
+ if(!jDirty){$("jFocus").value=data.notes[t]?.focus||"";$("jWin").value=data.notes[t]?.win||""}
+ const jl=$("jList");jl.textContent="";
+ Object.entries(data.notes).filter(([k])=>k!==t).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,30).forEach(([k,v])=>{const c=el("div","card");c.style.marginTop="6px";c.append(el("p","mute",k+(v.focus?" · "+v.focus:"")),el("p",null,v.win));jl.append(c)});
+ empty(jl,"Your past entries will show here.");
+ document.querySelectorAll("#appbox form button").forEach(b=>b.disabled=!ready);
+}
+function show(p){
+ page=p;PAGES.forEach(([id])=>{$(id).hidden=id!==p});
+ $("add").hidden=p!=="today"&&p!=="goals";if((p==="pics"||p==="memos")&&ready){loadPhotos();if(p==="memos")drawNotes()}
+ [...$("nav").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===p));
+}
+PAGES.forEach(([id,name])=>{const b=el("button",null,name);b.dataset.p=id;b.onclick=()=>show(id);$("nav").append(b)});
+const on=(id,fn)=>$(id).onsubmit=e=>{e.preventDefault();if(ready)fn()};
+on("add",()=>{const text=$("text").value.trim();if(!text)return;$("text").value="";put("items","c"+uid(),{tab:page==="goals"?"g":"d",area:$("area").value,text})});
+on("mForm",()=>{const amount=Number($("mAmt").value);if(!(amount>0))return;const v={date:$("mDate").value||today(),type:$("mType").value,src:$("mSrc").value,note:$("mNote").value.trim(),amount};$("mAmt").value=$("mNote").value="";put("money",uid(),v)});
+on("sForm",()=>{const mins=Number($("sMin").value);if(!(mins>0))return;$("sMin").value="";put("study",uid(),{date:today(),skill:$("sSkill").value,mins})});
+on("jForm",()=>{jDirty=false;put("notes",today(),{focus:$("jFocus").value.trim(),win:$("jWin").value.trim()});$("jMsg").textContent="Saved."});
+$("jForm").oninput=()=>{jDirty=true;$("jMsg").textContent=""};
+document.querySelectorAll("header h1,header p,#home>h2,#money>h2,#learn>h2,#journal>h2,nav button").forEach((e,i)=>{e.dataset.w=e.dataset.p?"nav-"+e.dataset.p:(e.closest("section")?.id||"top")+"-"+e.tagName+"-"+(e.closest("section")?[...e.closest("section").querySelectorAll(":scope>h2")].indexOf(e):0);e.dataset.d=e.textContent});
+let editing=false;
+$("edit").onclick=()=>{editing=!editing;document.body.classList.toggle("editing",editing);$("edit").setAttribute("aria-pressed",editing);$("edit").textContent=editing?"Done editing":"Edit words";$("status").textContent=editing?"Tap a title, heading, menu name, habit or goal to change it.":""};
+document.addEventListener("click",e=>{
+ if(!editing||!ready||e.target.closest(".x"))return;
+ const w=e.target.closest("[data-w]"),row=e.target.closest("[data-item]");if(!w&&!row)return;
+ e.preventDefault();e.stopPropagation();
+ const now=w?w.textContent:data.items[row.dataset.item].text,next=prompt("Change to:",now)?.trim();if(!next)return;
+ if(w)put("funds","words",{...(data.funds.words||{}),[w.dataset.w]:next});
+ else put("items",row.dataset.item,{...data.items[row.dataset.item],text:next});
+},true);
+$("backup").onclick=async()=>{
+ if(!ready)return;await loadPhotos();if(!photos)return $("status").textContent="Couldn't load your pictures, so no backup was made.";
+ const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({...data,photos})],{type:"application/json"}));a.download="ceo2027-backup-"+today()+".json";a.click();
+};
+show("home");render();
+
+let photos=null;
+function drawPhotos(){
+ const box=$("pList");box.textContent="";
+ for(const [id,v] of Object.entries(photos||{}).filter(([,p])=>!p.memo).sort((a,b)=>b[0].localeCompare(a[0]))){
+  const f=el("figure","photo");f.style.margin=0;const img=el("img");img.src=v.src;img.alt=v.note||"My picture";
+  const t=el("textarea");t.value=v.note||"";t.placeholder="Write a note…";t.maxLength=1000;t.setAttribute("aria-label","Picture note");
+  t.onchange=()=>savePhoto(id,{...v,note:v.note=t.value});
+  const x=el("button","x","Remove");x.type="button";x.onclick=async()=>{if(!confirm("Remove this picture?"))return;
+   const {error}=await sb.from("entries").delete().eq("collection","photos").eq("id",id);
+   if(error)return $("pMsg").textContent="Couldn't remove it. Try again.";delete photos[id];drawPhotos()};
+  img.onclick=()=>view(img.src);f.append(img,t,x);box.append(f);
+ }
+ $("pMsg").textContent=box.childNodes.length?"":"Your vision, memories and inspiration live here.";
+}
+async function savePhoto(id,value){
+ const {error}=await sb.from("entries").upsert({collection:"photos",id,value});
+ $("pMsg").textContent=error?"Not saved. Check your connection and try again.":"Saved.";return !error;
+}
+async function loadPhotos(){
+ if(photos)return;$("pMsg").textContent="Loading pictures…";
+ const next={};
+ for(let from=0;;from+=50){
+  const {data:rows,error}=await sb.from("entries").select("id,value").eq("collection","photos").order("id").range(from,from+49);
+  if(error)return $("pMsg").textContent="Couldn't load pictures. Open this page again.";
+  rows.forEach(r=>next[r.id]=r.value);if(rows.length<50)break;
+ }
+ photos=next;drawPhotos();drawNotes();
+}
+async function shrink(file){
+ const bmp=await createImageBitmap(file),k=Math.min(1,1100/Math.max(bmp.width,bmp.height)),c=document.createElement("canvas");
+ c.width=bmp.width*k;c.height=bmp.height*k;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
+ return c.toDataURL("image/jpeg",.8);
+}
+$("pFile").onchange=async e=>{
+ const files=[...e.target.files];e.target.value="";await loadPhotos();if(!photos)return;
+ for(const file of files){
+  $("pMsg").textContent="Adding…";
+  try{const id=uid(),value={src:await shrink(file),note:""};if(!await savePhoto(id,value))break;photos[id]=value;drawPhotos()}
+  catch(err){$("pMsg").textContent="That picture couldn't be read. Try a JPG or PNG."}
+ }
+};
+for(const [name,[bg,acc]] of Object.entries(THEMES)){const b=el("button",null,name);b.type="button";b.style.cssText="background:"+bg+";color:"+(lum(bg)<.5?"#fff8f0":"#2e1b13")+";border:3px solid "+acc;b.onclick=()=>{if(ready)put("funds","theme",{bg,acc})};$("themes").append(b)}
+for(const id of["cBg","cAcc"])$(id).onchange=()=>{if(ready)put("funds","theme",{bg:$("cBg").value,acc:$("cAcc").value})};
+paint();
+function view(src){
+ const v=el("button");v.id="viewer";v.type="button";v.setAttribute("aria-label","Close picture");const i=el("img");i.src=src;i.alt="Full picture";v.append(i);
+ const close=()=>{v.remove();removeEventListener("keydown",key)},key=e=>{if(e.key==="Escape")close()};
+ v.onclick=close;addEventListener("keydown",key);document.body.append(v);v.focus();
+}
+let picked=[],editId=null,busy=false;
+const sections=()=>data.funds.sections?.list||["Feelings","Business","School","Travel"];
+function fillSections(){
+ for(const [id,extra] of [["nSec",[]],["nFilter",["All sections"]]]){
+  const s=$(id),was=s.value,list=[...extra,...sections()];
+  s.replaceChildren(...list.map(n=>new Option(n,n)));if(list.includes(was))s.value=was;
+ }
+}
+function resetNote(){editId=null;picked=[];$("nTitle").value=$("nText").value="";$("nDate").value=today();$("nCancel").hidden=true;$("nPicked").textContent="";$("nSave").textContent="Save note"}
+async function dropPhoto(id){const {error}=await sb.from("entries").delete().eq("collection","photos").eq("id",id);if(!error)delete photos[id]}
+function drawNotes(){
+ if(!$("nDate").value)$("nDate").value=today();
+ fillSections();
+ const box=$("nList"),sec=$("nFilter").value,q=$("nFind").value.trim().toLowerCase();box.textContent="";
+ live("memos").filter(([,v])=>(sec==="All sections"||v.section===sec)&&(!q||(v.title+" "+v.text).toLowerCase().includes(q))).sort((a,b)=>(b[1].date+b[0]).localeCompare(a[1].date+a[0])).forEach(([id,v])=>{
+  const c=el("article","card note");c.append(el("div","mute",v.date+" · "+v.section));
+  if(v.title)c.append(el("strong",null,v.title));c.append(el("p",null,v.text));
+  const th=el("div","thumbs");Object.entries(photos||{}).filter(([,p])=>p.memo===id).forEach(([pid,p])=>{const i=el("img");i.src=p.src;i.alt="Note picture";i.onclick=()=>view(p.src);th.append(i)});c.append(th);
+  const ed=el("button",null,"Edit"),rm=el("button","x","Delete");ed.type=rm.type="button";
+  ed.onclick=()=>{editId=id;picked=[];$("nDate").value=v.date;$("nSec").value=v.section;$("nTitle").value=v.title;$("nText").value=v.text;$("nCancel").hidden=false;$("nSave").textContent="Save changes";$("nPicked").textContent="";$("nForm").scrollIntoView({behavior:"smooth"})};
+  rm.onclick=async()=>{if(!confirm("Delete this note and its pictures?"))return;await loadPhotos();if(!photos)return;
+   for(const [pid,p] of Object.entries(photos))if(p.memo===id)await dropPhoto(pid);
+   const {error}=await sb.from("entries").delete().eq("collection","memos").eq("id",id);
+   if(error)return $("nMsg").textContent="Couldn't delete. Try again.";delete data.memos[id];if(editId===id)resetNote();drawNotes()};
+  c.append(ed,rm);box.append(c);
+ });
+ empty(box,"Your notes will show here.");
+}
+$("nFile").onchange=e=>{picked=[...e.target.files];e.target.value="";$("nPicked").textContent=picked.length+" picture(s) ready to save"};
+$("nCancel").onclick=()=>{resetNote();$("nMsg").textContent=""};
+$("nNewSec").onclick=()=>{if(!ready)return;const n=prompt("Name your new section")?.trim();if(!n||n==="All sections")return;if(!sections().includes(n))put("funds","sections",{list:[...sections(),n]});fillSections();$("nSec").value=n};
+$("nFilter").onchange=drawNotes;$("nFind").oninput=drawNotes;
+$("nForm").onsubmit=async e=>{
+ e.preventDefault();if(!ready||busy)return;
+ const title=$("nTitle").value.trim(),text=$("nText").value.trim();
+ if(!title&&!text&&!picked.length&&!editId)return $("nMsg").textContent="Write something or attach a picture.";
+ busy=true;$("nSave").disabled=true;$("nMsg").textContent="Saving…";
+ try{
+  const id=editId||uid(),value={date:$("nDate").value,section:$("nSec").value,title,text};
+  const {error}=await sb.from("entries").upsert({collection:"memos",id,value});
+  if(error)return $("nMsg").textContent="Not saved. Check your connection and try again.";
+  data.memos[id]=value;editId=id;
+  if(picked.length){await loadPhotos();if(!photos)return $("nMsg").textContent="Note saved, but not the pictures. Press save again.";
+   while(picked.length){const pid=uid(),p={src:await shrink(picked[0]),note:"",memo:id};if(!await savePhoto(pid,p))return $("nMsg").textContent="Note saved, but a picture wasn't. Press save again.";photos[pid]=p;picked.shift()}}
+  resetNote();$("nMsg").textContent="Saved.";drawNotes();
+ }catch(err){picked.shift();$("nMsg").textContent="A picture couldn't be read and was skipped. Press save again."}
+ finally{busy=false;$("nSave").disabled=false}
+};
+for(const [id,k] of [["lNav","nav"],["lCards","cards"],["lSize","size"],["lFirst","first"]])$(id).onchange=()=>{if(ready)put("funds","layout",{...data.funds.layout,[k]:$(id).value})};
+function signedOut(msg){stopTimer();resetNote();$("nList").textContent="";photos=null;$("pList").textContent="";ready=false;for(const c in data)data[c]={};jDirty=false;$("appbox").hidden=true;$("login").hidden=false;$("status").textContent=msg||"Sign in to your tracker."}
+async function load(){
+ const next={};for(const c in data)next[c]={};
+ for(let from=0;;from+=1000){
+  const {data:rows,error}=await sb.from("entries").select("collection,id,value").neq("collection","photos").order("collection").order("id").range(from,from+999);
+  if(error){$("status").textContent="Couldn't load your data. Check your connection and reload.";return}
+  rows.forEach(r=>{if(next[r.collection])next[r.collection][r.id]=r.value});
+  if(rows.length<1000)break;
+ }
+ Object.assign(data,next);ready=true;$("login").hidden=true;$("appbox").hidden=false;$("status").textContent="Synced.";render();
+}
+$("login").onsubmit=async e=>{e.preventDefault();$("status").textContent="Signing in…";
+ const {error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("pass").value});
+ if(error)return $("status").textContent="Sign-in failed: "+error.message+" (using "+cleanUrl(window.CONFIG.url)+")";
+ $("pass").value="";load();
+};
+$("out").onclick=async()=>{await sb.auth.signOut();signedOut()};
+// Accepts the project URL even with extra text on it, or the dashboard address.
+function cleanUrl(raw){
+ const t=String(raw).trim(),m=t.match(/dashboard\/project\/([a-z0-9]+)/i)||t.match(/([a-z0-9]+)\.supabase\.co/i);
+ return m?"https://"+m[1].toLowerCase()+".supabase.co":t;
+}
+async function boot(){
+ const C=window.CONFIG;
+ if(!window.supabase||!C||C.url.includes("PASTE")){$("login").hidden=true;$("status").textContent="Setup needed: add your Supabase URL and key to config.js, then reload.";return}
+ sb=window.supabase.createClient(cleanUrl(C.url),C.key.trim());
+ const {data:{session}}=await sb.auth.getSession();
+ session?load():signedOut();
+}
+boot();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ready)load()});
+})();
+</script>
+</body>
+</html>
